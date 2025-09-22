@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrade - Jual Sampahmu, Selamatkan Bumi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f4f8; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card { background-color: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); padding: 24px; transition: all 0.3s ease; }
+        .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-primary { background-color: #2563eb; color: white; }
+        .btn-primary:hover { background-color: #1d4ed8; }
+        .btn-secondary { background-color: #e5e7eb; color: #1f2937; }
+        .btn-secondary:hover { background-color: #d1d5db; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="p-8">
+
+    <header class="text-center mb-10">
+        <h1 class="text-5xl font-bold text-gray-800">EcoTrade</h1>
+        <p class="text-lg text-gray-500 mt-2">Selamatkan Bumi Bersama!</p>
+    </header>
+
+    <main class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+
+        <section class="card col-span-1">
+            <h2 class="text-2xl font-bold mb-4 text-gray-700">1. Unggah Gambar Sampah</h2>
+            
+            <label for="fileInput" class="btn btn-primary w-full cursor-pointer mb-4">
+                <i class="fas fa-upload mr-2"></i> Pilih dari Galeri
+            </label>
+            <input type="file" id="fileInput" accept="image/*" class="hidden" onchange="previewImage(event)">
+
+            <button onclick="toggleCamera()" class="btn btn-secondary w-full">
+                <i class="fas fa-camera mr-2"></i> Buka Kamera
+            </button>
+            
+            <div id="imagePreviewContainer" class="mt-4 border-2 border-dashed border-gray-300 rounded-lg p-4 text-center min-h-[200px] flex items-center justify-center">
+                <img id="imagePreview" src="" alt="Image Preview" class="max-h-48 rounded-md hidden">
+                <video id="cameraStream" autoplay playsinline class="w-full rounded-md hidden"></video>
+                <span id="previewText" class="text-gray-400">Preview Gambar Akan Tampil di Sini</span>
+            </div>
+            <button onclick="captureFromStream()" id="captureBtn" class="btn btn-primary w-full mt-2 hidden"><i class="fas fa-circle-dot mr-2"></i>Ambil Gambar</button>
+
+            <button onclick="predict()" id="predictBtn" class="btn btn-primary w-full mt-4">
+                <span id="predictText">🔍 Prediksi Jenis Sampah</span>
+                <div id="predictLoader" class="loader hidden"></div>
+            </button>
+        </section>
+
+        <section class="card col-span-1">
+            <h2 class="text-2xl font-bold mb-4 text-gray-700">2. Hasil Prediksi</h2>
+            <div id="result" class="text-center p-4 bg-gray-50 rounded-lg min-h-[200px] flex flex-col items-center justify-center">
+                <p class="text-gray-500">Hasil akan muncul di sini setelah prediksi.</p>
+            </div>
+            
+            <div id="actionSection" class="mt-4 opacity-0 transition-opacity duration-500">
+                <label for="pickupDate" class="block font-semibold mb-2 text-gray-600">Pilih Tanggal Penjemputan:</label>
+                <input type="date" id="pickupDate" class="w-full p-2 border border-gray-300 rounded-md">
+                <button onclick="addToCart()" class="btn btn-primary w-full mt-4">
+                    <i class="fas fa-plus mr-2"></i> Tambah ke Keranjang
+                </button>
+            </div>
+        </section>
+
+        <section class="card col-span-1">
+            <h2 class="text-2xl font-bold mb-4 text-gray-700">🛒 Keranjang Anda</h2>
+            <ul id="cartList" class="space-y-3 mb-4 max-h-64 overflow-y-auto">
+                <li id="emptyCartMsg" class="text-gray-500 text-center">Keranjang masih kosong.</li>
+            </ul>
+            <div id="checkoutResult" class="p-4 bg-blue-50 rounded-lg text-blue-800"></div>
+            <button onclick="checkout()" id="checkoutBtn" class="btn btn-primary w-full mt-4" disabled>
+                <span id="checkoutText">💳 Checkout</span>
+                <div id="checkoutLoader" class="loader hidden"></div>
+            </button>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
